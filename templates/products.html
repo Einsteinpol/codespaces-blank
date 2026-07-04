@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}KWERA FASHIONS | Products{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Our Products</h1>
+        <p>Browse stylish items and place your order online.</p>
+    </div>
+</section>
+
+<section class="container product-list-section">
+    <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+            {% if product.image_filename %}
+                <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="product-placeholder">{{ product.name[0] }}</div>
+            {% endif %}
+            <div class="product-card-body">
+                <span class="category">{{ product.category }}</span>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <div class="product-footer">
+                    <strong>$ {{ '%.2f'|format(product.price) }}</strong>
+                    <button class="btn btn-primary" onclick="document.getElementById('order-{{ product.id }}').scrollIntoView({behavior: 'smooth'});">Order</button>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% for product in products %}
+    <section id="order-{{ product.id }}" class="order-panel">
+        <div>
+            <h3>Order {{ product.name }}</h3>
+            <p>Provide your details and we will contact you for confirmation.</p>
+        </div>
+        <form action="{{ url_for('book') }}" method="post" class="order-form">
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <input type="text" name="customer_name" placeholder="Full name" required>
+            <input type="tel" name="phone" placeholder="Phone number" required>
+            <input type="email" name="email" placeholder="Email (optional)">
+            <input type="number" name="quantity" min="1" value="1" required>
+            <input type="text" name="address" placeholder="Delivery address" required>
+            <textarea name="notes" placeholder="Special instructions"></textarea>
+            <button class="btn btn-primary" type="submit">Purchase Online</button>
+        </form>
+    </section>
+    {% endfor %}
+</section>
+{% endblock %}

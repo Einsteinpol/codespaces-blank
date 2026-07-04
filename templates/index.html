@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}KWERA FASHIONS | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <div>
+            <p class="eyebrow">New Collection</p>
+            <h1>Style That Speaks for You</h1>
+            <p class="hero-text">Discover fashionable clothing, accessories, and trending pieces from KWERA FASHIONS.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{{ url_for('products') }}">Shop Now</a>
+                <a class="btn btn-secondary" href="{{ url_for('upload') }}">Upload Product</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h3>Book Your Order</h3>
+            <p>Choose your favorite item and place your order online in minutes.</p>
+        </div>
+    </div>
+</section>
+
+<section class="featured-products"> party dresses,rings,necklaces,handbags
+    
+
+
+    <div class="container">
+        <div class="section-heading">
+            <h2>Featured Products</h2>
+            <a href="{{ url_for('products') }}">See All</a>
+        </div>
+        <div class="product-grid">
+            {% for product in products %}
+            <article class="product-card">
+                {% if product.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="product-placeholder">{{ product.name[0] }}</div>
+                {% endif %}
+                <div class="product-card-body">
+                    <span class="category">{{ product.category }}</span>
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <div class="product-footer">
+                        <strong>$ {{ '%.2f'|format(product.price) }}</strong>
+                        <form action="{{ url_for('book') }}" method="post">
+                            <input type="hidden" name="product_id" value="{{ product.id }}">
+                            <input type="hidden" name="quantity" value="1">
+                            <input type="text" name="customer_name" placeholder="Your name" required>
+                            <input type="tel" name="phone" placeholder="Phone number" required>
+                            <input type="text" name="address" placeholder="Delivery address" required>
+                            <button class="btn btn-primary" type="submit">Book Now</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

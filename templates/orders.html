@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}KWERA FASHIONS | Orders{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Customer Orders</h1>
+        <p>Track all booked purchases for KWERA FASHIONS.</p>
+    </div>
+</section>
+
+<section class="container orders-section">
+    {% if orders %}
+        <div class="orders-table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.product_name }}</td>
+                        <td>{{ order.customer_name }}</td>
+                        <td>{{ order.phone }}</td>
+                        <td>{{ order.quantity }}</td>
+                        <td>$ {{ '%.2f'|format(order.total) }}</td>
+                        <td>{{ order.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No orders yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

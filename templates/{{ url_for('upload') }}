@@ -1,0 +1,47 @@
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>{{ title if title is defined else 'Upload Images for Products' }}</title>
+		<style>
+			body{font-family:Arial,Helvetica,sans-serif;margin:20px}
+			.preview img{max-width:150px;margin:5px}
+		</style>
+	</head>
+	<body>
+		<h2>Upload Images for Products</h2>
+		<form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+			<label for="product">Select product:</label>
+			<select id="product" name="product" required>
+				{% for p in products %}
+				<option value="{{ p.id }}">{{ p.name }}</option>
+				{% endfor %}
+			</select>
+			<p></p>
+			<label for="images">Choose images (multiple allowed):</label>
+			<input id="images" type="file" name="images" accept="image/*" multiple required>
+			<p></p>
+			<button type="submit">Upload</button>
+		</form>
+
+		<h3>Selected previews</h3>
+		<div class="preview" id="preview"></div>
+
+		<script>
+			const input = document.getElementById('images');
+			const preview = document.getElementById('preview');
+			input.addEventListener('change', () => {
+				preview.innerHTML = '';
+				Array.from(input.files).forEach(file => {
+					if(!file.type.startsWith('image/')) return;
+					const img = document.createElement('img');
+					img.src = URL.createObjectURL(file);
+					img.onload = () => URL.revokeObjectURL(img.src);
+					preview.appendChild(img);
+				});
+			});
+		</script>
+	</body>
+</html>
